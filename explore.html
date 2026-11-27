@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>3D map — AI Governance Design Index</title>
-<meta name="description" content="An interactive 3D map placing five international AI governance frameworks by power concentration, reversibility and efficiency.">
+<meta name="description" content="An interactive 3D map placing eight international AI governance frameworks by power concentration, reversibility and efficiency.">
 
 <link rel="canonical" href="https://example.org/explore.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="3D map — AI Governance Design Index">
-<meta property="og:description" content="An interactive 3D map placing five international AI governance frameworks by power concentration, reversibility and efficiency.">
+<meta property="og:description" content="An interactive 3D map placing eight international AI governance frameworks by power concentration, reversibility and efficiency.">
 <meta property="og:url" content="https://example.org/explore.html">
 <meta property="og:image" content="https://example.org/assets/img/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -228,11 +228,14 @@ figure.space ~ section { margin-top: clamp(3rem, 6.5vw, 5rem); }
 /* Dot colour for each framework, keyed by the data-fw code used in the table.
    A framework without an entry here gets a spare colour automatically. */
 var FRAMEWORK_COLOURS = {
+  unga:  "#009E73",
   oecd:  "#0072B2",
-  eu:    "#D55E00",
-  un:    "#009E73",
+  asean: "#CC79A7",
   au:    "#E69F00",
-  asean: "#CC79A7"
+  sd:    "#56B4E9",
+  arab:  "#C2185B",
+  waico: "#6A3D9A",
+  eu:    "#D55E00"
 };
 
 /* A saved copy of the scores, used ONLY when the live table cannot be read —
@@ -240,32 +243,35 @@ var FRAMEWORK_COLOURS = {
    because browsers block one local file from reading another. On the live
    site it is never used, so you do not need to keep it up to date. */
 var SAVED_COPY = {
-  date: "10 November 2026",
-  notice: "Draft coding — awaiting author review",
+  date: "27 November 2026",
+  notice: "",
   frameworks: [
-    { id: "oecd",  short: "OECD Principles", name: "OECD AI Principles",         meta: "Adopted 2019" },
-    { id: "eu",    short: "EU AI Act",       name: "EU AI Act",                  meta: "Adopted 2024" },
-    { id: "un",    short: "UNESCO Rec.",     name: "UNESCO Recommendation",      meta: "Adopted 2021" },
-    { id: "au",    short: "AU Strategy",     name: "AU Continental AI Strategy", meta: "Endorsed 2024" },
-    { id: "asean", short: "ASEAN Guide",     name: "ASEAN Guide",                meta: "Adopted 2024" }
+    { id: "unga", short: "UNGA 2026", name: "UNGA 2026", meta: "" },
+    { id: "oecd", short: "OECD Principles", name: "OECD AI Principles", meta: "Adopted 2019" },
+    { id: "asean", short: "ASEAN Guide", name: "ASEAN Guide", meta: "Adopted 2024" },
+    { id: "au", short: "AU Strategy", name: "AU Continental AI Strategy", meta: "Endorsed 2024" },
+    { id: "sd", short: "Santo Domingo", name: "Santo Domingo", meta: "" },
+    { id: "arab", short: "Arab ICT", name: "Arab ICT", meta: "" },
+    { id: "waico", short: "WAICO", name: "WAICO", meta: "" },
+    { id: "eu", short: "EU AI Act", name: "EU AI Act", meta: "Adopted 2024" }
   ],
-  //       id     name                             link             reverse  oecd eu  un  au  asean
+  //       id     name    link    reverse   scores in the order of the frameworks above
   axes: [
     { n: 1, label: "Power concentration", rows: [
-      ["1.1", "Decision-making concentration", "rubric.html#pc-1", false, [15, 75, 30, 20, 5]],
-      ["1.2", "Agenda-setting concentration",  "rubric.html#pc-2", false, [45, 90, 60, 55, 30]],
-      ["1.3", "Resource concentration",        "rubric.html#pc-3", false, [35, 70, 35, 45, 20]],
-      ["1.4", "Technical concentration",       "rubric.html#pc-4", false, [55, 80, 70, 45, 40]] ] },
+      ["1.1", "Decision-making concentration", "rubric.html#pc-1", false, [10, 5, 15, 5, 5, 5, 15, 60]],
+      ["1.2", "Agenda-setting concentration", "rubric.html#pc-2", false, [85, 35, 80, 30, 45, 75, 90, 75]],
+      ["1.3", "Resource concentration", "rubric.html#pc-3", false, [70, 60, 65, 85, 60, 15, 60, 50]],
+      ["1.4", "Technical concentration", "rubric.html#pc-4", false, [80, 65, 55, 80, 25, 65, 85, 50]] ] },
     { n: 2, label: "Reversibility", rows: [
-      ["2.1", "Exit possibility",              "rubric.html#rv-1", false, [100, 0, 95, 100, 100]],
-      ["2.2", "Amendment difficulty",          "rubric.html#rv-2", true,  [60, 45, 30, 35, 40]],
-      ["2.3", "Sunset mechanisms",             "rubric.html#rv-3", false, [50, 50, 55, 65, 35]],
-      ["2.4", "Path dependency",               "rubric.html#rv-4", true,  [30, 90, 40, 25, 15]] ] },
+      ["2.1", "Exit possibility", "rubric.html#rv-1", false, [90, 90, 90, 75, 95, 60, 70, 0]],
+      ["2.2", "Amendment difficulty", "rubric.html#rv-2", true, [20, 20, 30, 50, 0, 30, 60, 60]],
+      ["2.3", "Sunset mechanisms", "rubric.html#rv-3", false, [10, 45, 40, 75, 75, 0, 10, 50]],
+      ["2.4", "Path dependency", "rubric.html#rv-4", true, [15, 50, 20, 35, 0, 40, 80, 80]] ] },
     { n: 3, label: "Efficiency", rows: [
-      ["3.1", "Deliberation speed",            "rubric.html#ef-1", false, [80, 45, 50, 65, 75]],
-      ["3.2", "Binding implementation",        "rubric.html#ef-2", false, [10, 75, 15, 5, 0]],
-      ["3.3", "Optimised coordination",        "rubric.html#ef-3", false, [80, 50, 45, 70, 75]],
-      ["3.4", "Compliance verification",       "rubric.html#ef-4", false, [40, 70, 50, 25, 5]] ] }
+      ["3.1", "Deliberation speed", "rubric.html#ef-1", false, [70, 75, 85, 30, 70, 70, 75, 30]],
+      ["3.2", "Binding implementation", "rubric.html#ef-2", false, [10, 40, 15, 15, 5, 85, 15, 85]],
+      ["3.3", "Optimised coordination", "rubric.html#ef-3", false, [35, 40, 50, 50, 55, 55, 40, 65]],
+      ["3.4", "Compliance verification", "rubric.html#ef-4", false, [5, 30, 10, 35, 45, 50, 7, 85]] ] }
   ]
 };
 
@@ -787,7 +793,7 @@ var SAVED_COPY = {
         "Not yet findings — please do not cite until that page’s notice is gone.</p></div>";
     }
     document.getElementById("space-caption").innerHTML =
-      "<b>Figure 4.</b> Each framework placed at its three axis averages, 0–100, where higher always means more of the property named. " +
+      "<b>Figure 1.</b> Each framework placed at its three axis averages, 0–100, where higher always means more of the property named. " +
       "The floor is " + esc(AXES[0].label.toLowerCase()) + " against " + esc(AXES[1].label.toLowerCase()) + "; height is " + esc(AXES[2].label.toLowerCase()) + "." +
       (res.data.notice ? " <em>Draft coding, awaiting author review.</em>" : "");
     if (!res.live) {
