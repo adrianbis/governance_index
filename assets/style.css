@@ -185,6 +185,15 @@ main .wrap > section + section:not(.axis) {
 .site-nav a:last-child:hover { background: var(--accent-soft); }
 .site-nav a:last-child[aria-current="page"] { background: var(--accent); color: var(--paper); }
 
+/* "Let's stay connected" — boxed link at the far right of the header, to the Tally sign-up form. */
+.connect-btn {
+  font-family: var(--sans); font-size: .95rem; font-weight: 500;
+  color: var(--ink); text-decoration: none; white-space: nowrap;
+  border: 2px solid var(--ink); border-radius: 0; padding: .55rem 1.2rem;
+  background: transparent;
+}
+.connect-btn:hover { background: var(--ink); color: var(--paper); }
+
 /* ==========================================================================
    Page opener — the tinted band at the top of every page
    ========================================================================== */
@@ -569,6 +578,7 @@ figcaption b { color: var(--accent); font-weight: 600; }
   .brand { margin-right: 0; width: 100%; font-size: 1.35rem; }
   .site-nav { gap: .3rem 1.1rem; font-size: .88rem; }
   .site-nav a:last-child { padding: .35rem .85rem; }
+  .connect-btn { font-size: .88rem; padding: .35rem .85rem; }
   table.matrix tbody th, table.matrix thead th:first-child { min-width: 180px; }
   .site-footer nav { margin-left: 0; }
 }
